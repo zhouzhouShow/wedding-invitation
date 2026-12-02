@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061A16">
+<title>喜讯 · 周伟 &amp; 唐沛昕 · F 装饰艺术</title>
+<style>
+  :root{
+    --night:#051612;
+    --emerald:#0B2A23;
+    --emerald-light:#124035;
+    --gold:#C9A45C;
+    --gold-bright:#EAD6A6;
+    --gold-dim:rgba(201,164,92,.38);
+    --ivory:#F4EBD9;
+    --muted:rgba(244,235,217,.6);
+    --serif:'Songti SC','STSong','SimSun','Noto Serif SC',serif;
+    --deco:'Didot','Bodoni MT','Playfair Display',Georgia,serif;
+    --sans:'Helvetica Neue',Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(90% 65% at 50% 0%, #15503f 0%, #0B2A23 42%, #061A16 74%, #030D0A 100%);
+    color:var(--ivory);font-family:var(--serif);-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;min-height:100vh;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background:repeating-linear-gradient(45deg,transparent 0 16px,rgba(201,164,92,.035) 16px 17px);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+
+  .frame{position:fixed;z-index:40;inset:11px;border:1px solid rgba(201,164,92,.5);pointer-events:none;}
+  .frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,164,92,.18);}
+  .frame i{position:absolute;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);}
+  .frame .tl{top:-4px;left:-4px}.frame .tr{top:-4px;right:-4px}
+  .frame .bl{bottom:-4px;left:-4px}.frame .br{bottom:-4px;right:-4px}
+
+  .back{
+    position:fixed;z-index:90;top:22px;left:max(22px,calc(50% - 278px));
+    display:inline-flex;align-items:center;gap:5px;padding:6px 11px;
+    border:1px solid var(--gold-dim);border-radius:999px;
+    background:rgba(6,26,22,.72);backdrop-filter:blur(6px);
+    color:var(--gold-bright);font-family:var(--sans);font-size:10px;
+    letter-spacing:.08em;text-decoration:none;
+  }
+
+  .page{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:0 30px 60px;}
+
+  .hero{
+    position:relative;min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:100px 0 90px;overflow:hidden;
+  }
+  .rays{
+    position:absolute;top:50%;left:50%;width:150vmax;height:150vmax;
+    transform:translate(-50%,-50%);opacity:.55;pointer-events:none;
+    background:repeating-conic-gradient(from 0deg,rgba(201,164,92,.13) 0deg .7deg,transparent .7deg 8deg);
+    -webkit-mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.7) 26%,transparent 62%);
+    mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.7) 26%,transparent 62%);
+    animation:spin 120s linear infinite;
+  }
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+  .diamond{
+    position:relative;width:86px;height:86px;margin-bottom:28px;
+    border:1px solid var(--gold);transform:rotate(45deg);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 30px rgba(201,164,92,.12);
+  }
+  .diamond::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,164,92,.45);}
+  .diamond span{
+    transform:rotate(-45deg);font-family:var(--deco);font-size:15px;
+    letter-spacing:.12em;color:var(--gold-bright);white-space:nowrap;
+  }
+
+  .eyebrow{
+    font-family:var(--sans);font-size:9px;letter-spacing:.5em;text-indent:.5em;
+    text-transform:uppercase;color:rgba(234,214,166,.62);margin-bottom:20px;
+  }
+  .names{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    font-size:clamp(32px,9.5vw,54px);letter-spacing:.2em;text-indent:.2em;
+    line-height:1.35;
+    background:linear-gradient(100deg,#8C6A2F 0%,#EAD6A6 32%,#C9A45C 52%,#F8EDD2 70%,#8C6A2F 100%);
+    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shimmer 9s linear infinite;
+  }
+  .names i{
+    font-family:var(--deco);font-style:italic;font-size:.5em;color:var(--gold);
+    -webkit-text-fill-color:var(--gold);letter-spacing:0;text-indent:0;
+  }
+  @keyframes shimmer{to{background-position:-220% 0;}}
+
+  .sub{
+    margin-top:16px;font-family:var(--sans);font-size:9px;letter-spacing:.42em;
+    text-indent:.42em;text-transform:uppercase;color:rgba(244,235,217,.52);
+  }
+  .hero-date{
+    margin-top:34px;display:inline-flex;align-items:center;gap:16px;
+    font-family:var(--deco);font-size:clamp(22px,6.5vw,32px);letter-spacing:.14em;
+    color:var(--gold-bright);
+  }
+  .hero-date::before,.hero-date::after{content:"";width:34px;height:1px;background:var(--gold-dim);}
+  .place{
+    margin-top:14px;font-size:12px;letter-spacing:.24em;color:rgba(244,235,217,.62);
+  }
+  .scroll{
+    position:absolute;bottom:42px;left:0;right:0;font-family:var(--sans);
+    font-size:8px;letter-spacing:.4em;text-indent:.4em;text-transform:uppercase;
+    color:rgba(234,214,166,.42);
+  }
+  .scroll::after{
+    content:"";display:block;width:1px;height:34px;margin:11px auto 0;
+    background:linear-gradient(180deg,var(--gold),transparent);
+    animation:drip 2.4s ease-in-out infinite;
+  }
+  @keyframes drip{0%{transform:scaleY(.2);transform-origin:top;opacity:0}40%{opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+  .divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 54px;width:72%;}
+  .divider span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);}
+  .divider i{width:6px;height:6px;border:1px solid var(--gold);transform:rotate(45deg);}
+
+  section{padding-bottom:66px;}
+  .invite{text-align:center;}
+  .invite .tag,.panel .tag{
+    display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.42em;
+    text-indent:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;
+  }
+  .invite p{font-size:15px;line-height:2.15;letter-spacing:.05em;color:rgba(244,235,217,.9);}
+  .invite p + p{margin-top:2px;}
+
+  .panel{
+    position:relative;border:1px solid var(--gold-dim);padding:44px 20px 36px;
+    text-align:center;background:linear-gradient(180deg,rgba(201,164,92,.09),rgba(201,164,92,.01));
+  }
+  .panel::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,164,92,.18);pointer-events:none;}
+  .panel .tag{
+    position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    margin:0;padding:0 14px;background:#0A2A23;white-space:nowrap;
+  }
+  .date-big{
+    font-family:var(--serif);font-size:clamp(21px,5.6vw,28px);letter-spacing:.06em;
+    color:var(--gold-bright);line-height:1.4;margin-bottom:10px;
+  }
+  .date-sub{font-size:12px;line-height:1.95;letter-spacing:.1em;color:rgba(244,235,217,.7);}
+  .venue{
+    margin-top:18px;padding-top:16px;border-top:1px solid rgba(201,164,92,.22);
+    font-size:14px;letter-spacing:.1em;line-height:1.9;color:rgba(244,235,217,.9);
+  }
+  .map-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    margin-top:22px;padding:11px 26px;border:1px solid var(--gold);
+    background:linear-gradient(180deg,rgba(201,164,92,.16),rgba(201,164,92,.03));
+    color:var(--gold-bright);font-family:var(--sans);font-size:10px;
+    letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;text-decoration:none;
+    transition:.35s;
+  }
+  .map-btn:hover{background:rgba(201,164,92,.24);box-shadow:0 0 26px rgba(201,164,92,.16);}
+  .map-btn svg{width:11px;height:11px;}
+
+  .oct-wrap{
+    width:74%;margin:0 auto;padding:7px;
+    background:linear-gradient(135deg,#F0DFB4,#8C6A2F 38%,#C9A45C 66%,#6E5125);
+    clip-path:polygon(14% 0,86% 0,100% 14%,100% 86%,86% 100%,14% 100%,0 86%,0 14%);
+  }
+  .oct-wrap img{
+    display:block;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 26%;
+    clip-path:polygon(14% 0,86% 0,100% 14%,100% 86%,86% 100%,14% 100%,0 86%,0 14%);
+    filter:saturate(.88) contrast(1.03);
+  }
+  .cap{
+    margin-top:18px;text-align:center;font-family:var(--sans);font-size:8.5px;
+    letter-spacing:.3em;text-transform:uppercase;color:rgba(234,214,166,.55);
+  }
+
+  .wide-frame{
+    position:relative;padding:7px;border:1px solid var(--gold-dim);margin-top:52px;
+  }
+  .wide-frame::before,.wide-frame::after{
+    content:"";position:absolute;width:16px;height:16px;border-color:var(--gold);
+    border-style:solid;
+  }
+  .wide-frame::before{top:-1px;left:-1px;border-width:2px 0 0 2px;}
+  .wide-frame::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;}
+  .wide-frame img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;filter:saturate(.88) contrast(1.03);}
+
+  .closing{text-align:center;padding-bottom:56px;}
+  .bless{
+    font-size:clamp(19px,5.2vw,25px);line-height:2;letter-spacing:.18em;
+    text-indent:.18em;color:var(--gold-bright);margin-bottom:42px;
+  }
+  .sign{
+    display:inline-block;font-size:14px;letter-spacing:.18em;line-height:2;
+    color:rgba(244,235,217,.88);border-top:1px solid var(--gold-dim);padding:16px 28px 0;
+  }
+  .sign small{
+    display:block;margin-top:7px;font-family:var(--sans);font-size:8px;
+    letter-spacing:.34em;color:rgba(201,164,92,.55);text-transform:uppercase;
+  }
+
+  footer{padding-top:26px;border-top:1px solid rgba(201,164,92,.16);text-align:center;}
+  footer span{
+    font-family:var(--sans);font-size:8px;letter-spacing:.3em;text-transform:uppercase;
+    color:rgba(244,235,217,.3);
+  }
+  footer b{font-weight:400;color:var(--gold-dim);}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+  .hero .diamond{animation:up .9s .1s both;}
+  .hero .eyebrow{animation:up .9s .24s both;}
+  .hero .names{animation:up 1s .36s both,shimmer 9s linear infinite;}
+  .hero .sub{animation:up 1s .48s both;}
+  .hero .hero-date{animation:up 1s .6s both;}
+  @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  @media (max-width:380px){
+    .page{padding:0 24px 52px;}
+    .names{letter-spacing:.14em;text-indent:.14em;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← 八版对比</a>
+
+<div class="frame" aria-hidden="true">
+  <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+</div>
+
+<main class="page">
+  <header class="hero">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="diamond"><span>W &amp; T</span></div>
+    <p class="eyebrow">Save the Date · 2027</p>
+    <div class="names"><span>周伟</span><i>&amp;</i><span>唐沛昕</span></div>
+    <p class="sub">Wedding Invitation</p>
+    <div class="hero-date">01 · 31 · 2027</div>
+    <p class="place">CHONGQING · KAIZHOU</p>
+    <p class="scroll">Scroll</p>
+  </header>
+
+  <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+  <section class="invite">
+    <span class="tag">The Invitation</span>
+    <div class="reveal">
+      <p>周伟　与　唐沛昕　结为夫妻</p>
+      <p>我们商定一切从简：不办仪式、不迎亲、不设司仪，</p>
+      <p>只在重庆备几桌薄宴，请至亲好友吃顿饭、说说话。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel reveal">
+      <span class="tag">谨定于</span>
+      <div class="date-big">2027 年 1 月 31 日</div>
+      <div class="date-sub">（农历腊月廿四 · 星期日）<br>中午 12 时</div>
+      <div class="venue">席设：重庆市开州区南门镇</div>
+      <a class="map-btn" href="https://uri.amap.com/search?keyword=重庆市开州区南门镇" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        地图导航
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="oct-wrap reveal">
+      <img src="assets/photo-v.jpg" alt="周伟与唐沛昕合照" loading="lazy">
+    </div>
+    <p class="cap reveal">周伟 · 唐沛昕 / 重庆 · 开州</p>
+
+    <div class="wide-frame reveal">
+      <img src="assets/photo-h.jpg" alt="周伟与唐沛昕中式合照" loading="lazy">
+    </div>
+  </section>
+
+  <section class="closing">
+    <p class="bless reveal">届时恭候，<br>共饮一杯喜酒。</p>
+    <div class="reveal"><div class="sign">周伟　唐沛昕　敬邀<small>二〇二七年 一月</small></div></div>
+  </section>
+
+  <footer><span><b>F</b> — ART DECO · 2027</span></footer>
+</main>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+</body>
+</html>
