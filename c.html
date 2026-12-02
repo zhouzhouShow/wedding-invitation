@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#151210">
+<title>周伟 & 唐沛昕 · C 墨黑描金</title>
+<style>
+  :root{
+    --black:#151210;
+    --black-soft:#1D1915;
+    --gold:#D8B96A;
+    --gold-bright:#EBD49B;
+    --gold-dim:rgba(216,185,106,.34);
+    --text:#E9E1D2;
+    --text-soft:rgba(233,225,210,.62);
+    --text-faint:rgba(233,225,210,.34);
+    --serif:'STSong','Songti SC','SimSun','Noto Serif SC',serif;
+    --kai:'STKaiti','KaiTi','Kaiti SC',serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--black);color:var(--text);
+    font-family:var(--kai);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.06;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:screen;
+  }
+  .page{max-width:560px;margin:0 auto;padding:0 30px;position:relative;}
+
+  .back{
+    position:fixed;z-index:70;top:18px;left:max(18px,calc(50% - 262px));
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 13px;border:1px solid var(--gold-dim);border-radius:999px;
+    color:var(--gold-bright);font-size:12px;letter-spacing:.08em;text-decoration:none;
+    background:rgba(21,18,16,.62);backdrop-filter:blur(8px);
+  }
+
+  /* 封面 */
+  .hero{
+    position:relative;min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:0 0 64px;overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background:url("assets/photo-v.jpg") center 22%/cover no-repeat;
+    animation:ken 26s ease-in-out infinite alternate;
+  }
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(180deg,rgba(21,18,16,.72) 0%,rgba(21,18,16,.18) 34%,rgba(21,18,16,.55) 66%,#151210 100%),
+      linear-gradient(90deg,rgba(21,18,16,.55),transparent 55%);
+  }
+  @keyframes ken{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.16) translateY(-10px)}}
+  .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;height:auto;}
+  .hero-top{
+    position:absolute;top:76px;left:0;right:0;z-index:2;
+    display:flex;justify-content:space-between;align-items:flex-start;
+  }
+  .hero-top .label{font-size:9px;letter-spacing:.46em;color:rgba(233,225,210,.66);line-height:2;}
+  .hero-top .serial{font-family:var(--serif);font-size:11px;letter-spacing:.3em;color:var(--gold);}
+  .hero h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:52px;line-height:1.24;letter-spacing:.1em;
+    color:#F4EFE4;margin-bottom:28px;text-shadow:0 2px 30px rgba(0,0,0,.4);
+  }
+  .hero h1 span{display:block;}
+  .hero h1 .en{font-size:10px;letter-spacing:.52em;color:var(--gold);margin-bottom:16px;display:block;}
+  .hero-rule{width:100%;height:1px;background:linear-gradient(90deg,var(--gold),rgba(216,185,106,.05));margin-bottom:18px;}
+  .hero-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;}
+  .hero-meta .date{font-size:12px;letter-spacing:.24em;color:var(--text-soft);line-height:1.9;}
+  .hero-meta .place{font-size:10px;letter-spacing:.28em;color:var(--text-faint);text-align:right;line-height:2;}
+
+  section{padding:76px 0;position:relative;}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px;}
+  .sec-head .num{
+    font-family:Georgia,'Times New Roman',serif;font-size:44px;line-height:1;
+    color:transparent;-webkit-text-stroke:1px rgba(216,185,106,.5);
+  }
+  .sec-head .name{font-size:12px;letter-spacing:.42em;color:var(--gold);}
+  .sec-head::after{content:"";flex:1;height:1px;background:var(--gold-dim);align-self:center;}
+
+  .invite p{
+    font-size:15px;line-height:2.25;letter-spacing:.06em;color:rgba(233,225,210,.86);
+    text-align:justify;
+  }
+  .invite p + p{margin-top:6px;}
+  .invite .names-line{
+    font-family:var(--serif);font-size:22px;letter-spacing:.14em;color:#F4EFE4;
+    margin-bottom:22px;text-align:left;
+  }
+  .invite .names-line i{font-style:normal;color:var(--gold);font-size:14px;margin:0 8px;}
+
+  .info{border-top:1px solid var(--gold-dim);}
+  .info-row{
+    display:grid;grid-template-columns:76px 1fr;gap:18px;
+    padding:22px 0;border-bottom:1px solid rgba(216,185,106,.18);align-items:start;
+  }
+  .info-row .k{font-size:9px;letter-spacing:.4em;color:var(--gold);padding-top:5px;}
+  .info-row .v{font-size:14.5px;line-height:1.95;letter-spacing:.06em;color:rgba(233,225,210,.9);}
+  .info-row .v small{display:block;font-size:12px;color:var(--text-soft);letter-spacing:.08em;margin-top:2px;}
+  .gold-btn{
+    display:inline-flex;align-items:center;gap:12px;margin-top:30px;
+    padding:13px 30px;border:1px solid var(--gold);color:var(--gold-bright);
+    text-decoration:none;font-size:12px;letter-spacing:.32em;
+    background:linear-gradient(120deg,rgba(216,185,106,.14),rgba(216,185,106,.02));
+    transition:.4s;
+  }
+  .gold-btn:hover{background:var(--gold);color:#151210;}
+  .gold-btn span{font-size:15px;letter-spacing:0;}
+
+  /* 照片 */
+  .gallery{margin:0 -30px;padding-left:0;padding-right:0;}
+  .gallery .sec-head{padding:0 30px;}
+  .gallery .shot-wide{position:relative;}
+  .gallery .shot-wide img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;filter:saturate(.86) contrast(1.04);}
+  .gallery .shot-wide::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(216,185,106,.2),inset 0 0 80px rgba(21,18,16,.6);pointer-events:none;}
+  .shot-wide figcaption{
+    padding:14px 30px 0;font-size:9px;letter-spacing:.38em;color:var(--text-faint);
+    display:flex;justify-content:space-between;
+  }
+  .shot-portrait{
+    width:66%;margin:52px 30px 0 auto;position:relative;
+  }
+  .shot-portrait img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 28%;filter:saturate(.86) contrast(1.04);}
+  .shot-portrait::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(216,185,106,.28);pointer-events:none;}
+  .shot-portrait figcaption{margin-top:12px;text-align:right;font-size:9px;letter-spacing:.32em;color:var(--text-faint);}
+
+  .closing{padding-top:64px;text-align:right;}
+  .closing .bless{
+    font-family:var(--serif);font-size:23px;line-height:2;letter-spacing:.14em;
+    color:#F4EFE4;margin-bottom:40px;text-align:left;
+  }
+  .closing .sign{display:inline-block;font-size:14px;letter-spacing:.16em;line-height:2;color:var(--text-soft);padding-top:16px;border-top:1px solid var(--gold-dim);}
+  .closing .sign small{display:block;font-size:9px;letter-spacing:.4em;color:rgba(216,185,106,.45);margin-top:6px;}
+
+  footer{padding:0 0 54px;text-align:center;}
+  footer .ver{font-size:9.5px;letter-spacing:.34em;color:rgba(233,225,210,.26);}
+  footer .ver b{font-weight:400;color:rgba(216,185,106,.55);}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+  .hero h1{animation:up 1.2s .2s both;}
+  .hero-rule{animation:grow 1.4s .55s both;transform-origin:left;}
+  .hero-meta{animation:up 1.2s .7s both;}
+  @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes grow{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+
+  @media (min-width:680px){
+    .hero h1{font-size:64px;}
+    .page{padding:0 40px;}
+    .gallery{margin:0 -40px;}
+    .gallery .sec-head,.shot-wide figcaption{padding-left:40px;padding-right:40px;}
+    .shot-portrait{margin-right:40px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← 四版对比</a>
+
+<div class="page">
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-top">
+      <div class="label">WEDDING<br>INVITATION</div>
+      <div class="serial">2027 / 01 / 31</div>
+    </div>
+    <div class="hero-inner">
+      <h1>
+        <span class="en">THE WEDDING OF</span>
+        <span>周伟</span>
+        <span>唐沛昕</span>
+      </h1>
+      <div class="hero-rule"></div>
+      <div class="hero-meta">
+        <div class="date">星期日 · 中午十二时<br>农历腊月廿四</div>
+        <div class="place">CHONGQING<br>开州 · 南门镇</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="invite">
+    <div class="sec-head reveal"><span class="num">01</span><span class="name">邀 请</span></div>
+    <p class="names-line reveal">周伟<i>与</i>唐沛昕　结为夫妻</p>
+    <p class="reveal">我们商定一切从简：不办仪式、不迎亲、不设司仪，只在重庆备几桌薄宴，请至亲好友吃顿饭、说说话。</p>
+    <p class="reveal">届时恭候，共饮一杯喜酒。</p>
+  </section>
+
+  <section class="info">
+    <div class="sec-head reveal"><span class="num">02</span><span class="name">时 间 地 点</span></div>
+    <div class="info-row reveal">
+      <div class="k">DATE</div>
+      <div class="v">2027 年 1 月 31 日<small>（农历腊月廿四 · 星期日）中午 12 时</small></div>
+    </div>
+    <div class="info-row reveal">
+      <div class="k">VENUE</div>
+      <div class="v">席设：重庆市开州区南门镇</div>
+    </div>
+    <div class="reveal">
+      <a class="gold-btn" href="https://uri.amap.com/search?keyword=重庆市开州区南门镇" target="_blank" rel="noopener">地图导航 <span>→</span></a>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="sec-head reveal"><span class="num">03</span><span class="name">照 片</span></div>
+    <figure class="shot-wide reveal">
+      <img src="assets/photo-h.jpg" alt="周伟与唐沛昕中式合照" loading="lazy">
+      <figcaption><span>周伟 · 唐沛昕</span><span>2027</span></figcaption>
+    </figure>
+    <figure class="shot-portrait reveal">
+      <img src="assets/photo-v.jpg" alt="周伟与唐沛昕合照" loading="lazy">
+      <figcaption>山水为证</figcaption>
+    </figure>
+  </section>
+
+  <section class="closing">
+    <p class="bless reveal">届时恭候<br>共饮一杯喜酒</p>
+    <div class="reveal"><div class="sign">周伟　唐沛昕　敬邀<small>二〇二七年 一月</small></div></div>
+  </section>
+
+  <footer>
+    <div class="ver"><b>C</b> 墨黑描金 · 现代东方</div>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120F0B">
+<title>周伟 & 唐沛昕 · 邀请页四版方案</title>
+<style>
+  :root{
+    --bg:#120F0B;
+    --gold:#D8B96A;
+    --gold-bright:#EBD49B;
+    --text:#EFE8D8;
+    --muted:rgba(239,232,216,.55);
+    --faint:rgba(239,232,216,.3);
+    --serif:'STSong','Songti SC','SimSun','Noto Serif SC',serif;
+    --kai:'STKaiti','KaiTi','Kaiti SC',serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    background:
+      radial-gradient(90% 50% at 50% -10%,rgba(216,185,106,.12),transparent 60%),
+      var(--bg);
+    color:var(--text);font-family:var(--kai);-webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:screen;
+  }
+  .wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:64px 22px 60px;}
+
+  header{text-align:center;margin-bottom:46px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:9.5px;letter-spacing:.46em;color:var(--gold);margin-bottom:22px;
+  }
+  .eyebrow::before,.eyebrow::after{content:"";width:26px;height:1px;background:rgba(216,185,106,.4);}
+  h1{
+    font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.5;
+    letter-spacing:.1em;margin-bottom:14px;
+  }
+  h1 i{font-style:normal;color:var(--gold);}
+  .sub{font-size:13.5px;line-height:2;letter-spacing:.08em;color:var(--muted);}
+  .note{
+    margin-top:18px;font-size:11px;letter-spacing:.14em;color:var(--faint);
+  }
+
+  .grid{display:grid;grid-template-columns:1fr;gap:22px;}
+
+  .card{
+    position:relative;display:block;text-decoration:none;color:inherit;
+    border:1px solid rgba(239,232,216,.1);border-radius:18px;overflow:hidden;
+    background:#181410;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .45s,box-shadow .45s;
+  }
+  .card:hover{transform:translateY(-5px);border-color:rgba(216,185,106,.45);box-shadow:0 28px 60px -30px rgba(0,0,0,.9);}
+
+  .preview{position:relative;height:300px;overflow:hidden;}
+  .pv-img{position:absolute;inset:0;background-size:cover;background-position:50% 24%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);background-image:url("assets/thumb-v.jpg");}
+  .card:hover .pv-img{transform:scale(1.05);}
+  .pv-overlay{position:absolute;inset:0;}
+
+  /* A */
+  .theme-a .pv-overlay{background:linear-gradient(165deg,rgba(140,28,19,.9),rgba(94,11,7,.94) 55%,rgba(60,6,3,.97));}
+  .theme-a .pv-img{width:38%;height:70%;top:15%;left:31%;background-position:50% 22%;border:1px solid rgba(212,175,55,.6);}
+  .theme-a .pv-emblem{
+    position:absolute;top:20px;left:24px;width:34px;height:34px;border-radius:50%;
+    border:1px solid rgba(212,175,55,.7);display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);color:var(--gold-bright);font-size:17px;
+  }
+  .theme-a .pv-title{
+    position:absolute;left:24px;bottom:52px;font-family:var(--serif);
+    font-size:26px;letter-spacing:.3em;color:var(--gold-bright);text-indent:.3em;
+  }
+  .theme-a .pv-date{position:absolute;left:26px;bottom:32px;font-size:10px;letter-spacing:.3em;color:rgba(246,231,200,.6);}
+
+  /* B */
+  .theme-b .pv-overlay{background:linear-gradient(165deg,rgba(246,240,228,.94),rgba(251,247,238,.9));}
+  .theme-b .pv-img{width:42%;height:64%;top:18%;right:12%;left:auto;border:1px solid rgba(59,50,40,.3);background-position:50% 24%;opacity:.92;}
+  .theme-b .pv-title{
+    position:absolute;left:30px;top:70px;writing-mode:vertical-rl;font-family:var(--serif);
+    font-size:30px;letter-spacing:.24em;color:#2C251D;
+  }
+  .theme-b .pv-seal{
+    position:absolute;left:30px;top:26px;width:20px;height:20px;background:#B23A2E;border-radius:2px;
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:11px;color:#FBF7EE;
+  }
+  .theme-b .pv-date{position:absolute;left:32px;bottom:28px;font-size:9px;letter-spacing:.26em;color:rgba(59,50,40,.5);}
+
+  /* C */
+  .theme-c .pv-overlay{background:linear-gradient(180deg,rgba(21,18,16,.55),rgba(21,18,16,.2) 40%,rgba(21,18,16,.92));}
+  .theme-c .pv-en{position:absolute;top:22px;left:24px;font-size:8px;letter-spacing:.4em;color:rgba(216,185,106,.8);}
+  .theme-c .pv-title{
+    position:absolute;left:24px;bottom:52px;font-family:var(--serif);font-size:24px;line-height:1.5;
+    letter-spacing:.14em;color:#F4EFE4;
+  }
+  .theme-c .pv-date{position:absolute;left:25px;bottom:30px;font-size:9px;letter-spacing:.3em;color:var(--gold);}
+  .theme-c .pv-line{position:absolute;left:24px;bottom:44px;width:60px;height:1px;background:var(--gold);}
+
+  /* D */
+  .theme-d .pv-overlay{background:linear-gradient(180deg,rgba(43,21,8,.45),rgba(43,21,8,.12) 40%,rgba(43,21,8,.85));}
+  .theme-d .pv-img{background-position:50% 30%;}
+  .theme-d .pv-title{
+    position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);text-align:center;
+    font-family:var(--serif);font-size:25px;letter-spacing:.12em;color:#FFF6EA;
+    text-shadow:0 2px 20px rgba(43,21,8,.5);
+  }
+  .theme-d .pv-title small{display:block;font-family:Georgia,serif;font-style:italic;font-size:13px;color:#F0A868;margin:3px 0;}
+  .theme-d .pv-date{
+    position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
+    padding:6px 16px;border-radius:999px;border:1px solid rgba(255,246,234,.4);
+    background:rgba(255,246,234,.12);backdrop-filter:blur(4px);
+    font-size:9px;letter-spacing:.2em;color:#FFF6EA;white-space:nowrap;
+  }
+
+  .meta{padding:20px 22px 22px;display:flex;align-items:flex-start;gap:16px;}
+  .badge{
+    flex:none;width:38px;height:38px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(216,185,106,.5);color:var(--gold);
+    font-family:Georgia,serif;font-size:16px;
+  }
+  .meta .text{flex:1;}
+  .meta h2{font-family:var(--serif);font-weight:400;font-size:18px;letter-spacing:.1em;margin-bottom:5px;}
+  .meta p{font-size:11.5px;letter-spacing:.06em;color:var(--muted);line-height:1.7;}
+  .meta .go{
+    flex:none;align-self:center;width:32px;height:32px;border-radius:50%;
+    border:1px solid rgba(239,232,216,.18);display:flex;align-items:center;justify-content:center;
+    color:var(--muted);transition:.35s;
+  }
+  .card:hover .go{background:var(--gold);border-color:var(--gold);color:#120F0B;}
+
+  footer{margin-top:46px;text-align:center;}
+  .foot-note{
+    font-size:11px;line-height:2.1;letter-spacing:.08em;color:var(--faint);
+    padding-top:24px;border-top:1px solid rgba(239,232,216,.08);
+  }
+  .foot-note b{font-weight:400;color:rgba(216,185,106,.65);}
+  .sig{
+    margin-top:26px;font-family:var(--serif);font-size:13px;letter-spacing:.3em;color:rgba(239,232,216,.35);
+  }
+
+  @media (min-width:720px){
+    .wrap{padding:80px 32px 70px;}
+    h1{font-size:40px;}
+    .grid{grid-template-columns:1fr 1fr;gap:26px;}
+    .preview{height:340px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">WEDDING INVITATION · 2027</div>
+    <h1>周伟 <i>&amp;</i> 唐沛昕</h1>
+    <p class="sub">邀请页四版视觉方案<br>点击任意一版进入完整预览</p>
+    <p class="note">四版文案完全一致，仅视觉方向不同</p>
+  </header>
+
+  <div class="grid">
+    <a class="card theme-a" href="a.html">
+      <div class="preview">
+        <div class="pv-img"></div>
+        <div class="pv-overlay"></div>
+        <div class="pv-emblem">囍</div>
+        <div class="pv-title">喜讯</div>
+        <div class="pv-date">2027 · 01 · 31</div>
+      </div>
+      <div class="meta">
+        <div class="badge">A</div>
+        <div class="text">
+          <h2>暗红鎏金</h2>
+          <p>传统请柬 · 庄重有仪式感，长辈接受度最高</p>
+        </div>
+        <div class="go">→</div>
+      </div>
+    </a>
+
+    <a class="card theme-b" href="b.html">
+      <div class="preview">
+        <div class="pv-img"></div>
+        <div class="pv-overlay"></div>
+        <div class="pv-seal">囍</div>
+        <div class="pv-title">喜讯</div>
+        <div class="pv-date">2027 · 重庆开州</div>
+      </div>
+      <div class="meta">
+        <div class="badge">B</div>
+        <div class="text">
+          <h2>宣纸山水</h2>
+          <p>新中式 · 留白与墨色，温柔耐看</p>
+        </div>
+        <div class="go">→</div>
+      </div>
+    </a>
+
+    <a class="card theme-c" href="c.html">
+      <div class="preview">
+        <div class="pv-img"></div>
+        <div class="pv-overlay"></div>
+        <div class="pv-en">THE WEDDING OF</div>
+        <div class="pv-title">周伟<br>唐沛昕</div>
+        <div class="pv-line"></div>
+        <div class="pv-date">2027 / 01 / 31</div>
+      </div>
+      <div class="meta">
+        <div class="badge">C</div>
+        <div class="text">
+          <h2>墨黑描金</h2>
+          <p>现代东方 · 电影海报感，最不像请柬</p>
+        </div>
+        <div class="go">→</div>
+      </div>
+    </a>
+
+    <a class="card theme-d" href="d.html">
+      <div class="preview">
+        <div class="pv-img"></div>
+        <div class="pv-overlay"></div>
+        <div class="pv-title">周伟<small>&amp;</small>唐沛昕</div>
+        <div class="pv-date">2027.01.31 · 中午 12:00</div>
+      </div>
+      <div class="meta">
+        <div class="badge">D</div>
+        <div class="text">
+          <h2>暖橘电影感</h2>
+          <p>故事流 · 轻松热烈，年轻人的婚礼感</p>
+        </div>
+        <div class="go">→</div>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    <p class="foot-note">
+      当前为方案预览版：<b>文案已按定稿锁定</b>，图片已压缩适配移动端。<br>
+      选定方向后再补齐餐厅名称、礼金表述与部署。
+    </p>
+    <div class="sig">周伟 · 唐沛昕</div>
+  </footer>
+</div>
+</body>
+</html>
